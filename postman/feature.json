@@ -1,0 +1,2774 @@
+{
+  "info": {
+    "_postman_id": "07a07a08-caa4-518f-853d-3990dcda23e9",
+    "name": "Test Explore With Me - Comments",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Private: комментарии пользователя",
+      "item": [
+        {
+          "name": "Добавление комментария",
+          "item": [
+            {
+              "name": "201. Комментарий к опубликованному событию",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        await api.prepareAuthorAndEvent();",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 201 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(201);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});",
+                      "",
+                      "pm.test('Новый комментарий должен ожидать модерации', function () {",
+                      "    const comment = pm.response.json();",
+                      "    pm.expect(comment.id).to.be.a('number');",
+                      "    pm.expect(comment.text).to.equal('Отличное событие, обязательно приду!');",
+                      "    pm.expect(comment.eventId).to.equal(Number(pm.collectionVariables.get('eventId')));",
+                      "    pm.expect(comment.author.id).to.equal(Number(pm.collectionVariables.get('userId')));",
+                      "    pm.expect(comment.author.name).to.be.a('string');",
+                      "    pm.expect(comment.status).to.equal('PENDING');",
+                      "    pm.expect(comment.created).to.match(/^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$/);",
+                      "    pm.expect(comment.updated).to.not.exist;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"text\": \"Отличное событие, обязательно приду!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{userId}}/events/{{eventId}}/comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}",
+                    "events",
+                    "{{eventId}}",
+                    "comments"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "400. Пустой текст комментария",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        await api.prepareAuthorAndEvent();",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 400 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"text\": \"   \"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{userId}}/events/{{eventId}}/comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}",
+                    "events",
+                    "{{eventId}}",
+                    "comments"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "400. Нет поля text",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        await api.prepareAuthorAndEvent();",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 400 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{userId}}/events/{{eventId}}/comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}",
+                    "events",
+                    "{{eventId}}",
+                    "comments"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "400. Текст длиннее 2000 символов",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        await api.prepareAuthorAndEvent();",
+                      "        pm.collectionVariables.set('longText', 'a'.repeat(2001));",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 400 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"text\": \"{{longText}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{userId}}/events/{{eventId}}/comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}",
+                    "events",
+                    "{{eventId}}",
+                    "comments"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "404. Пользователь не найден",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        const event = await api.preparePublishedEvent();",
+                      "        pm.collectionVariables.set('eventId', event.id);",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 404 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(404);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"text\": \"Отличное событие, обязательно приду!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{unknownId}}/events/{{eventId}}/comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{unknownId}}",
+                    "events",
+                    "{{eventId}}",
+                    "comments"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "404. Событие не найдено",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        const user = await api.addUser();",
+                      "        pm.collectionVariables.set('userId', user.id);",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 404 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(404);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"text\": \"Отличное событие, обязательно приду!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{userId}}/events/{{unknownId}}/comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}",
+                    "events",
+                    "{{unknownId}}",
+                    "comments"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "409. Комментарий к неопубликованному событию",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        const event = await api.prepareEvent();",
+                      "        const author = await api.addUser();",
+                      "        pm.collectionVariables.set('userId', author.id);",
+                      "        pm.collectionVariables.set('eventId', event.id);",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 409 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(409);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"text\": \"Отличное событие, обязательно приду!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{userId}}/events/{{eventId}}/comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}",
+                    "events",
+                    "{{eventId}}",
+                    "comments"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Редактирование комментария",
+          "item": [
+            {
+              "name": "200. Автор редактирует опубликованный комментарий",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        const { comment } = await api.prepareComment();",
+                      "        await api.moderateComment(comment.id, 'PUBLISH');",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 200 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});",
+                      "",
+                      "pm.test('После правки комментарий должен вернуться на модерацию', function () {",
+                      "    const comment = pm.response.json();",
+                      "    pm.expect(comment.id).to.equal(Number(pm.collectionVariables.get('commentId')));",
+                      "    pm.expect(comment.text).to.equal('Исправленный текст комментария');",
+                      "    pm.expect(comment.status).to.equal('PENDING');",
+                      "    pm.expect(comment.updated).to.be.a('string');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"text\": \"Исправленный текст комментария\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{userId}}/comments/{{commentId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}",
+                    "comments",
+                    "{{commentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "400. Пустой новый текст",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        await api.prepareComment();",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 400 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"text\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{userId}}/comments/{{commentId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}",
+                    "comments",
+                    "{{commentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "404. Комментарий не найден",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        const user = await api.addUser();",
+                      "        pm.collectionVariables.set('userId', user.id);",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 404 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(404);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"text\": \"Исправленный текст комментария\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{userId}}/comments/{{unknownId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}",
+                    "comments",
+                    "{{unknownId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "409. Редактирование чужого комментария",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        await api.prepareComment();",
+                      "        const stranger = await api.addUser();",
+                      "        pm.collectionVariables.set('secondUserId', stranger.id);",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 409 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(409);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"text\": \"Исправленный текст комментария\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{secondUserId}}/comments/{{commentId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{secondUserId}}",
+                    "comments",
+                    "{{commentId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Удаление комментария автором",
+          "item": [
+            {
+              "name": "204. Автор удаляет свой комментарий",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        await api.prepareComment();",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 204', function () {",
+                      "    pm.response.to.have.status(204);",
+                      "});",
+                      "",
+                      "const url = pm.variables.get('baseUrl') + '/users/' + pm.collectionVariables.get('userId') + '/comments';",
+                      "pm.sendRequest(url, (error, response) => {",
+                      "    pm.test('Удалённый комментарий не должен остаться у автора', function () {",
+                      "        pm.expect(error).to.not.exist;",
+                      "        pm.expect(response.code).to.equal(200);",
+                      "        pm.expect(response.json()).to.be.an('array').that.is.empty;",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{userId}}/comments/{{commentId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}",
+                    "comments",
+                    "{{commentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "404. Комментарий не найден",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        const user = await api.addUser();",
+                      "        pm.collectionVariables.set('userId', user.id);",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 404 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(404);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{userId}}/comments/{{unknownId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}",
+                    "comments",
+                    "{{unknownId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "409. Удаление чужого комментария",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        await api.prepareComment();",
+                      "        const stranger = await api.addUser();",
+                      "        pm.collectionVariables.set('secondUserId', stranger.id);",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 409 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(409);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{secondUserId}}/comments/{{commentId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{secondUserId}}",
+                    "comments",
+                    "{{commentId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Свои комментарии",
+          "item": [
+            {
+              "name": "200. Автор видит свои комментарии в любых статусах",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        const { author, event } = await api.prepareComment();",
+                      "        const published = await api.addComment(author.id, event.id);",
+                      "        await api.moderateComment(published.id, 'PUBLISH');",
+                      "        const rejected = await api.addComment(author.id, event.id);",
+                      "        await api.moderateComment(rejected.id, 'REJECT');",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 200 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});",
+                      "",
+                      "pm.test('В списке должны быть все комментарии автора', function () {",
+                      "    const comments = pm.response.json();",
+                      "    const userId = Number(pm.collectionVariables.get('userId'));",
+                      "    pm.expect(comments).to.be.an('array').with.lengthOf(3);",
+                      "    pm.expect(comments.map(c => c.status)).to.have.members(['PENDING', 'PUBLISHED', 'REJECTED']);",
+                      "    comments.forEach(c => pm.expect(c.author.id).to.equal(userId));",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{userId}}/comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}",
+                    "comments"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "200. Постраничный вывод from и size",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        const { author, event } = await api.prepareComment();",
+                      "        const second = await api.addComment(author.id, event.id, 'Второй комментарий');",
+                      "        pm.collectionVariables.set('secondCommentId', second.id);",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 200 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});",
+                      "",
+                      "pm.test('Должен вернуться только второй комментарий', function () {",
+                      "    const comments = pm.response.json();",
+                      "    pm.expect(comments).to.be.an('array').with.lengthOf(1);",
+                      "    pm.expect(comments[0].id).to.equal(Number(pm.collectionVariables.get('secondCommentId')));",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{userId}}/comments?from=1&size=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}",
+                    "comments"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "1"
+                    },
+                    {
+                      "key": "size",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "400. Параметр size равен нулю",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        const user = await api.addUser();",
+                      "        pm.collectionVariables.set('userId', user.id);",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 400 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{userId}}/comments?size=0",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}",
+                    "comments"
+                  ],
+                  "query": [
+                    {
+                      "key": "size",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "404. Пользователь не найден",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 404 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(404);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{unknownId}}/comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{unknownId}}",
+                    "comments"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Public: просмотр комментариев",
+      "item": [
+        {
+          "name": "Комментарии события",
+          "item": [
+            {
+              "name": "200. Видны только опубликованные комментарии",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        // первый комментарий остаётся на модерации",
+                      "        const { author, event } = await api.prepareComment();",
+                      "        const rejected = await api.addComment(author.id, event.id);",
+                      "        await api.moderateComment(rejected.id, 'REJECT');",
+                      "        const published = await api.addComment(author.id, event.id);",
+                      "        await api.moderateComment(published.id, 'PUBLISH');",
+                      "        pm.collectionVariables.set('commentId', published.id);",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 200 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});",
+                      "",
+                      "pm.test('В списке должен быть только опубликованный комментарий', function () {",
+                      "    const comments = pm.response.json();",
+                      "    pm.expect(comments).to.be.an('array').with.lengthOf(1);",
+                      "    pm.expect(comments[0].id).to.equal(Number(pm.collectionVariables.get('commentId')));",
+                      "    pm.expect(comments[0].status).to.equal('PUBLISHED');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/events/{{eventId}}/comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "events",
+                    "{{eventId}}",
+                    "comments"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "400. Отрицательный параметр from",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        const event = await api.preparePublishedEvent();",
+                      "        pm.collectionVariables.set('eventId', event.id);",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 400 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/events/{{eventId}}/comments?from=-1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "events",
+                    "{{eventId}}",
+                    "comments"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "-1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "404. Событие не опубликовано",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        const event = await api.prepareEvent();",
+                      "        pm.collectionVariables.set('eventId', event.id);",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 404 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(404);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/events/{{eventId}}/comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "events",
+                    "{{eventId}}",
+                    "comments"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "404. Событие не найдено",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 404 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(404);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/events/{{unknownId}}/comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "events",
+                    "{{unknownId}}",
+                    "comments"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Комментарий по id",
+          "item": [
+            {
+              "name": "200. Опубликованный комментарий",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        const { comment } = await api.prepareComment();",
+                      "        await api.moderateComment(comment.id, 'PUBLISH');",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 200 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});",
+                      "",
+                      "pm.test('Должен вернуться запрошенный комментарий', function () {",
+                      "    const comment = pm.response.json();",
+                      "    pm.expect(comment.id).to.equal(Number(pm.collectionVariables.get('commentId')));",
+                      "    pm.expect(comment.eventId).to.equal(Number(pm.collectionVariables.get('eventId')));",
+                      "    pm.expect(comment.status).to.equal('PUBLISHED');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/comments/{{commentId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "comments",
+                    "{{commentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "404. Комментарий на модерации не виден",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        await api.prepareComment();",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 404 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(404);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/comments/{{commentId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "comments",
+                    "{{commentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "404. Отклонённый комментарий не виден",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        const { comment } = await api.prepareComment();",
+                      "        await api.moderateComment(comment.id, 'REJECT');",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 404 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(404);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/comments/{{commentId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "comments",
+                    "{{commentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "404. Комментарий не найден",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 404 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(404);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/comments/{{unknownId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "comments",
+                    "{{unknownId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Admin: модерация комментариев",
+      "item": [
+        {
+          "name": "Поиск комментариев",
+          "item": [
+            {
+              "name": "200. Фильтры users, events и status",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        const { author, event } = await api.prepareComment();",
+                      "        const secondAuthor = await api.addUser();",
+                      "        const second = await api.addComment(secondAuthor.id, event.id);",
+                      "",
+                      "        // эти три комментария не должны попасть в выборку: статус, событие и автор не те",
+                      "        const published = await api.addComment(author.id, event.id);",
+                      "        await api.moderateComment(published.id, 'PUBLISH');",
+                      "        const otherEvent = await api.preparePublishedEvent();",
+                      "        await api.addComment(author.id, otherEvent.id);",
+                      "        const outsider = await api.addUser();",
+                      "        await api.addComment(outsider.id, event.id);",
+                      "",
+                      "        pm.collectionVariables.set('secondUserId', secondAuthor.id);",
+                      "        pm.collectionVariables.set('secondCommentId', second.id);",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 200 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});",
+                      "",
+                      "pm.test('Должны вернуться только комментарии, подходящие под все фильтры', function () {",
+                      "    const ids = pm.response.json().map(c => c.id);",
+                      "    pm.expect(ids).to.eql([",
+                      "        Number(pm.collectionVariables.get('commentId')),",
+                      "        Number(pm.collectionVariables.get('secondCommentId'))",
+                      "    ]);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/admin/comments?users={{userId}}&users={{secondUserId}}&events={{eventId}}&status=PENDING",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "comments"
+                  ],
+                  "query": [
+                    {
+                      "key": "users",
+                      "value": "{{userId}}"
+                    },
+                    {
+                      "key": "users",
+                      "value": "{{secondUserId}}"
+                    },
+                    {
+                      "key": "events",
+                      "value": "{{eventId}}"
+                    },
+                    {
+                      "key": "status",
+                      "value": "PENDING"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "200. Список без фильтров",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        await api.prepareComment();",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 200 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});",
+                      "",
+                      "pm.test('Должен вернуться непустой список не длиннее 10 элементов', function () {",
+                      "    const comments = pm.response.json();",
+                      "    pm.expect(comments).to.be.an('array').that.is.not.empty;",
+                      "    pm.expect(comments.length).to.be.at.most(10);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/admin/comments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "comments"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "400. Неизвестный статус в фильтре",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 400 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/admin/comments?status=UNKNOWN",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "comments"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "UNKNOWN"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "400. Параметр size равен нулю",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 400 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/admin/comments?size=0",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "comments"
+                  ],
+                  "query": [
+                    {
+                      "key": "size",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Модерация комментария",
+          "item": [
+            {
+              "name": "200. Публикация комментария",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        await api.prepareComment();",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 200 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});",
+                      "",
+                      "pm.test('Комментарий должен получить статус PUBLISHED', function () {",
+                      "    pm.expect(pm.response.json().status).to.equal('PUBLISHED');",
+                      "});",
+                      "",
+                      "const url = pm.variables.get('baseUrl') + '/comments/' + pm.collectionVariables.get('commentId');",
+                      "pm.sendRequest(url, (error, response) => {",
+                      "    pm.test('Опубликованный комментарий должен стать доступен всем', function () {",
+                      "        pm.expect(error).to.not.exist;",
+                      "        pm.expect(response.code).to.equal(200);",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"action\": \"PUBLISH\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/admin/comments/{{commentId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "comments",
+                    "{{commentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "200. Отклонение комментария",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        await api.prepareComment();",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 200 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});",
+                      "",
+                      "pm.test('Комментарий должен получить статус REJECTED', function () {",
+                      "    pm.expect(pm.response.json().status).to.equal('REJECTED');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"action\": \"REJECT\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/admin/comments/{{commentId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "comments",
+                    "{{commentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "400. Не указано действие",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        await api.prepareComment();",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 400 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/admin/comments/{{commentId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "comments",
+                    "{{commentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "400. Неизвестное действие",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        await api.prepareComment();",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 400 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(400);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"action\": \"APPROVE\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/admin/comments/{{commentId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "comments",
+                    "{{commentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "404. Комментарий не найден",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 404 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(404);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"action\": \"PUBLISH\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/admin/comments/{{unknownId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "comments",
+                    "{{unknownId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "409. Повторная модерация комментария",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        const { comment } = await api.prepareComment();",
+                      "        await api.moderateComment(comment.id, 'PUBLISH');",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 409 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(409);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"action\": \"REJECT\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/admin/comments/{{commentId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "comments",
+                    "{{commentId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Удаление комментария администратором",
+          "item": [
+            {
+              "name": "204. Администратор удаляет комментарий",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const interval = setInterval(() => {}, 1000);",
+                      "",
+                      "setTimeout(async () => {",
+                      "    try {",
+                      "        const api = new API(pm);",
+                      "        const { comment } = await api.prepareComment();",
+                      "        await api.moderateComment(comment.id, 'PUBLISH');",
+                      "    } catch (e) {",
+                      "        console.error('Ошибка при подготовке тестовых данных.', e);",
+                      "        pm.collectionVariables.set('setupError', e.message);",
+                      "    } finally {",
+                      "        clearInterval(interval);",
+                      "    }",
+                      "}, 100);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 204', function () {",
+                      "    pm.response.to.have.status(204);",
+                      "});",
+                      "",
+                      "const url = pm.variables.get('baseUrl') + '/admin/comments?events=' + pm.collectionVariables.get('eventId');",
+                      "pm.sendRequest(url, (error, response) => {",
+                      "    pm.test('Удалённый комментарий не должен находиться поиском', function () {",
+                      "        pm.expect(error).to.not.exist;",
+                      "        pm.expect(response.code).to.equal(200);",
+                      "        pm.expect(response.json()).to.be.an('array').that.is.empty;",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/admin/comments/{{commentId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "comments",
+                    "{{commentId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "404. Комментарий не найден",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Ответ должен содержать код статуса 404 и данные в формате json', function () {",
+                      "    pm.response.to.have.status(404);",
+                      "    pm.response.to.be.withBody;",
+                      "    pm.response.to.be.json;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/admin/comments/{{unknownId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "comments",
+                    "{{unknownId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Сбрасываем данные прошлого запроса: каждый тест готовит свои и не зависит от порядка",
+          "['userId', 'secondUserId', 'eventId', 'commentId', 'secondCommentId', 'longText', 'setupError']",
+          "    .forEach(name => pm.collectionVariables.unset(name));",
+          "",
+          "API = class {",
+          "    constructor(postman) {",
+          "        this.pm = postman;",
+          "        this.baseUrl = postman.variables.get('baseUrl');",
+          "    }",
+          "",
+          "    // уникальный хвост, чтобы имена и email не пересекались между запусками",
+          "    suffix() {",
+          "        return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);",
+          "    }",
+          "",
+          "    send(method, path, body) {",
+          "        return new Promise((resolve, reject) => {",
+          "            const request = {",
+          "                url: this.baseUrl + path,",
+          "                method: method,",
+          "                header: { 'Content-Type': 'application/json' }",
+          "            };",
+          "            if (body) {",
+          "                request.body = { mode: 'raw', raw: JSON.stringify(body) };",
+          "            }",
+          "            this.pm.sendRequest(request, (error, response) => {",
+          "                const where = method + ' ' + path;",
+          "                if (error) {",
+          "                    reject(new Error(where + ': ' + error));",
+          "                } else if (response.code >= 400) {",
+          "                    reject(new Error(where + ' вернул ' + response.code + ': ' + response.text()));",
+          "                } else {",
+          "                    try {",
+          "                        resolve(response.json());",
+          "                    } catch (e) {",
+          "                        reject(new Error(where + ': ответ не в формате json'));",
+          "                    }",
+          "                }",
+          "            });",
+          "        });",
+          "    }",
+          "",
+          "    addUser() {",
+          "        const suffix = this.suffix();",
+          "        return this.send('POST', '/admin/users', {",
+          "            name: 'Комментатор ' + suffix,",
+          "            email: 'comment.' + suffix + '@example.com'",
+          "        });",
+          "    }",
+          "",
+          "    addCategory() {",
+          "        return this.send('POST', '/admin/categories', { name: 'Категория ' + this.suffix() });",
+          "    }",
+          "",
+          "    addEvent(userId, categoryId) {",
+          "        // через 3 дня: запас на разницу часовых поясов клиента и сервера",
+          "        const eventDate = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000)",
+          "            .toISOString().slice(0, 19).replace('T', ' ');",
+          "        return this.send('POST', '/users/' + userId + '/events', {",
+          "            title: 'Событие ' + this.suffix(),",
+          "            annotation: 'Событие для проверки комментариев к нему.',",
+          "            description: 'Подробное описание события для проверки комментариев.',",
+          "            category: categoryId,",
+          "            eventDate: eventDate,",
+          "            location: { lat: 55.75, lon: 37.62 },",
+          "            paid: false,",
+          "            participantLimit: 0,",
+          "            requestModeration: false",
+          "        });",
+          "    }",
+          "",
+          "    publishEvent(eventId) {",
+          "        return this.send('PATCH', '/admin/events/' + eventId, { stateAction: 'PUBLISH_EVENT' });",
+          "    }",
+          "",
+          "    addComment(userId, eventId, text = 'Комментарий для проверки') {",
+          "        return this.send('POST', '/users/' + userId + '/events/' + eventId + '/comments', { text: text });",
+          "    }",
+          "",
+          "    moderateComment(commentId, action) {",
+          "        return this.send('PATCH', '/admin/comments/' + commentId, { action: action });",
+          "    }",
+          "",
+          "    // событие, ожидающее публикации",
+          "    async prepareEvent() {",
+          "        const initiator = await this.addUser();",
+          "        const category = await this.addCategory();",
+          "        return this.addEvent(initiator.id, category.id);",
+          "    }",
+          "",
+          "    async preparePublishedEvent() {",
+          "        const event = await this.prepareEvent();",
+          "        return this.publishEvent(event.id);",
+          "    }",
+          "",
+          "    // опубликованное событие и автор комментариев; сохраняет userId и eventId",
+          "    async prepareAuthorAndEvent() {",
+          "        const event = await this.preparePublishedEvent();",
+          "        const author = await this.addUser();",
+          "        this.pm.collectionVariables.set('userId', author.id);",
+          "        this.pm.collectionVariables.set('eventId', event.id);",
+          "        return { author, event };",
+          "    }",
+          "",
+          "    // то же и комментарий в статусе PENDING; дополнительно сохраняет commentId",
+          "    async prepareComment() {",
+          "        const { author, event } = await this.prepareAuthorAndEvent();",
+          "        const comment = await this.addComment(author.id, event.id);",
+          "        this.pm.collectionVariables.set('commentId', comment.id);",
+          "        return { author, event, comment };",
+          "    }",
+          "};"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Без этой проверки тест на 400 или 404 мог бы пройти случайно, если данные не подготовились",
+          "const setupError = pm.collectionVariables.get('setupError');",
+          "if (setupError) {",
+          "    pm.test('Тестовые данные должны подготовиться без ошибок', function () {",
+          "        throw new Error(setupError);",
+          "    });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "unknownId",
+      "value": "999999999",
+      "type": "string"
+    }
+  ]
+}
